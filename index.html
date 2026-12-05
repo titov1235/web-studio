@@ -73,6 +73,15 @@ svg,img{display:block}
 .btn--outline{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 .btn--outline:hover{border-color:var(--ink);background:var(--surface-2)}
 
+/* ---------- SCROLL PROGRESS + LIVING MESH BACKGROUND ---------- */
+.progress{
+  position:absolute;left:0;top:0;height:2px;width:100%;
+  background:var(--emerald);transform:scaleX(0);transform-origin:left center;
+  will-change:transform;
+}
+.mesh{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,.foot{position:relative;z-index:1}
+
 /* ---------- HEADER ---------- */
 .nav{
   position:sticky;top:0;z-index:50;
@@ -183,6 +192,7 @@ svg,img{display:block}
   width:min(350px,100%);background:#F4F6F5;color:var(--ink);
   border-radius:24px;border:5px solid #13221E;
   overflow:hidden;box-shadow:0 18px 36px rgba(0,0,0,.25);
+  transition:transform .3s var(--ease);will-change:transform;
 }
 .phone__bar{
   background:#13221E;color:#fff;padding:10px 14px;
@@ -291,6 +301,8 @@ svg,img{display:block}
 
 .shots{
   display:grid;grid-template-columns:3.2fr 1fr;gap:14px;align-items:end;
+  position:relative;text-decoration:none;color:inherit;cursor:pointer;
+  transition:transform .4s var(--ease);
 }
 @media (max-width:600px){.shots{grid-template-columns:2.4fr 1fr;gap:10px}}
 .shot{
@@ -299,11 +311,30 @@ svg,img{display:block}
 }
 .shot--desk{border-radius:12px;aspect-ratio:16/10}
 .shot--mob{border-radius:18px;aspect-ratio:500/920}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .7s var(--ease)}
+.shot{transition:border-color .25s,box-shadow .35s var(--ease)}
+
+.cta-tag{
+  position:absolute;left:14px;bottom:14px;z-index:2;
+  background:var(--emerald);color:#fff;
+  font:600 13px/1 var(--f-sans);padding:11px 15px;border-radius:8px;
+  box-shadow:0 8px 20px rgba(10,92,74,.3);
+  opacity:0;transform:translateY(8px);pointer-events:none;
+  transition:opacity .25s,transform .35s var(--ease);
+}
+a.shots:hover,a.shots:focus-visible,.bot-shots:hover{transform:translateY(-5px)}
+a.shots:hover .shot,a.shots:focus-visible .shot{border-color:var(--emerald);box-shadow:0 22px 44px rgba(10,92,74,.18)}
+a.shots:hover .shot img,a.shots:focus-visible .shot img{transform:scale(1.035)}
+a.shots:hover .cta-tag,a.shots:focus-visible .cta-tag,
+.bot-shots:hover .cta-tag,.bot-shots:focus-visible .cta-tag{opacity:1;transform:none}
+@media (hover:none){.cta-tag{opacity:1;transform:none}}
 
 .bot-shots{
   display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  position:relative;cursor:pointer;transition:transform .4s var(--ease);
 }
+.bot-screen{transition:border-color .25s,box-shadow .35s var(--ease)}
+.bot-shots:hover .bot-screen,.bot-shots:focus-visible .bot-screen{border-color:var(--emerald);box-shadow:0 18px 36px rgba(10,92,74,.16)}
 @media (max-width:680px){.bot-shots{grid-template-columns:1fr}}
 .bot-screen{
   background:var(--surface);border:1px solid var(--line);border-radius:16px;
@@ -337,7 +368,9 @@ svg,img{display:block}
 .ledger__row{
   display:grid;grid-template-columns:1.2fr 1.6fr auto auto;gap:16px 24px;
   align-items:center;padding:24px 0;border-bottom:1px solid var(--line);
+  transition:background .25s,box-shadow .25s;
 }
+.ledger__row:hover{background:var(--bg);box-shadow:-14px 0 0 var(--bg),14px 0 0 var(--bg)}
 @media (max-width:960px){.ledger__row{grid-template-columns:1fr 1fr;align-items:start}}
 @media (max-width:560px){.ledger__row{grid-template-columns:1fr;gap:12px}}
 .ledger__title h3{font:700 19px/1.2 var(--f-sans);margin-bottom:4px}
@@ -360,6 +393,22 @@ svg,img{display:block}
 .step__num{font:600 13px/1 var(--f-mono);color:var(--emerald)}
 .step h3{font:700 17px/1.25 var(--f-sans)}
 .step p{font-size:14.5px;color:var(--muted)}
+
+/* ---------- ABOUT ---------- */
+.about{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:start;
+}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+.about__text{display:grid;gap:16px}
+.about__text p{font-size:16.5px;color:var(--muted);max-width:58ch}
+.about__text p b{color:var(--ink);font-weight:600}
+.about__facts{border-top:1px solid var(--line)}
+.about__fact{
+  display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:baseline;
+  padding:18px 0;border-bottom:1px solid var(--line);
+}
+.about__fact b{font:600 26px/1 var(--f-mono);color:var(--emerald)}
+.about__fact span{font-size:15px;color:var(--ink);line-height:1.45}
 
 /* ---------- ORDER ---------- */
 .order{
@@ -402,7 +451,10 @@ svg,img{display:block}
 </head>
 <body>
 
+<canvas class="mesh" id="meshCanvas" aria-hidden="true"></canvas>
+
 <header class="nav" id="nav">
+  <div class="progress" id="progress" aria-hidden="true"></div>
   <div class="wrap nav__in">
     <a class="nav__brand" href="#top">
       <span class="nav__mark">МТ</span>
@@ -412,6 +464,7 @@ svg,img{display:block}
       <a href="#cases">Работы</a>
       <a href="#pricing">Цены</a>
       <a href="#process">Процесс</a>
+      <a href="#about">Обо мне</a>
       <a href="#order">Заявка</a>
     </nav>
     <a class="btn btn--primary nav__cta" href="#order">Обсудить задачу</a>
@@ -546,7 +599,7 @@ svg,img{display:block}
         <div>
           <h2 class="h2">Живые проекты, которые можно открыть и проверить</h2>
         </div>
-        <p class="lead">На каждом проекте справа показаны реальные скриншоты компьютерной и мобильной версии без нарисованных заглушек.</p>
+        <p class="lead">Нажмите на любой скриншот, чтобы открыть живой проект и проверить его на своём телефоне.</p>
       </div>
 
       <div class="works">
@@ -558,14 +611,15 @@ svg,img{display:block}
             <div class="work__result"><b>Результат для бизнеса:</b> гость сам считает цену за 20 секунд, а готовая структурированная заявка уходит в Telegram.</div>
             <a class="work__link" href="./demos/altai-chalet/">Открыть живое демо →</a>
           </div>
-          <div class="shots">
+          <a class="shots" href="./demos/altai-chalet/" aria-label="Открыть демо Алтай Шале">
             <div class="shot shot--desk">
               <img src="./assets/shots/altai-desktop.png" alt="Десктопная версия лендинга Алтай Шале" loading="lazy">
             </div>
             <div class="shot shot--mob">
               <img src="./assets/shots/altai-mobile.png" alt="Мобильная версия лендинга Алтай Шале" loading="lazy">
             </div>
-          </div>
+            <span class="cta-tag">Открыть живой проект ↗</span>
+          </a>
         </article>
 
         <article class="work">
@@ -576,14 +630,15 @@ svg,img{display:block}
             <div class="work__result"><b>Роль:</b> проектирование структуры, сборка и запуск. Перенос заявки в мессенджер в один клик.</div>
             <a class="work__link" href="./demos/lapa/">Открыть сайт «Лапы» →</a>
           </div>
-          <div class="shots">
+          <a class="shots" href="./demos/lapa/" aria-label="Открыть сайт Водный парк Лапа">
             <div class="shot shot--desk">
               <img src="./assets/shots/lapa-desktop.png" alt="Десктопная версия сайта Водный парк Лапа" loading="lazy">
             </div>
             <div class="shot shot--mob">
               <img src="./assets/shots/lapa-mobile.png" alt="Мобильная версия сайта Водный парк Лапа" loading="lazy">
             </div>
-          </div>
+            <span class="cta-tag">Открыть живой проект ↗</span>
+          </a>
         </article>
 
         <article class="work">
@@ -594,14 +649,15 @@ svg,img{display:block}
             <div class="work__result"><b>Результат для бизнеса:</b> быстрый поиск компаний по товару/услуге, сохранение поискового трафика по данным Яндекс.Метрики.</div>
             <a class="work__link" href="https://tehnomarket22.ru/" target="_blank" rel="noopener">Перейти на tehnomarket22.ru →</a>
           </div>
-          <div class="shots">
+          <a class="shots" href="https://tehnomarket22.ru/" target="_blank" rel="noopener" aria-label="Перейти на tehnomarket22.ru">
             <div class="shot shot--desk">
               <img src="./assets/shots/tm-desktop.png" alt="Десктопная версия портала Техно-Маркет" loading="lazy">
             </div>
             <div class="shot shot--mob">
               <img src="./assets/shots/tm-mobile.png" alt="Мобильная версия портала Техно-Маркет" loading="lazy">
             </div>
-          </div>
+            <span class="cta-tag">Открыть живой сайт ↗</span>
+          </a>
         </article>
 
         <article class="work">
@@ -612,7 +668,8 @@ svg,img{display:block}
             <div class="work__result"><b>Результат для бизнеса:</b> все заявки и ответы гостей сразу складываются в Google Таблицы, работает даже при слабом мобильном интернете.</div>
             <button class="work__link" type="button" data-pick-plan="Telegram-бот для ивента или бизнеса (от 15 000 ₽)">Заказать бота под задачу →</button>
           </div>
-          <div class="bot-shots" aria-label="Три сценария работы Telegram-бота">
+          <div class="bot-shots" role="button" tabindex="0" data-pick-plan="Telegram-бот для ивента или бизнеса (от 15 000 ₽)" aria-label="Три сценария работы Telegram-бота. Нажмите, чтобы заказать бота">
+            <span class="cta-tag">Заказать такого бота ↗</span>
             <div class="bot-screen">
               <div class="bot-screen__top"><b>Чек-ин на входе</b><span>QR</span></div>
               <div class="bot-screen__body">
@@ -741,6 +798,23 @@ svg,img{display:block}
     </div>
   </section>
 
+  <section class="sec" id="about">
+    <div class="wrap about">
+      <div class="about__text">
+        <h2 class="h2">Кто делает ваш проект</h2>
+        <p>Меня зовут <b>Максим Титов</b>, мне 25 лет, живу в Барнауле и работаю по московскому времени. Семь лет вёл собственный бизнес в ивентах и прокате, провёл больше 100 событий до 3 000 гостей и запускал кофейню с нуля.</p>
+        <p>Перезапускал сайт торгового центра на 150+ арендаторов со стороны заказчика, поэтому знаю, как ТЗ, редиректы и аналитика превращаются в деньги или в потерянный трафик. Профильное образование АлтГУ, «Фундаментальная информатика и ИТ».</p>
+        <p><b>Разбираюсь не только в коде, но и в том, как клиент принимает решение о покупке.</b> Работаю официально по ИП, с договором.</p>
+      </div>
+      <div class="about__facts">
+        <div class="about__fact"><b>7 лет</b><span>собственный бизнес в ивентах и прокате</span></div>
+        <div class="about__fact"><b>100+</b><span>событий, до 3 000 гостей на одной площадке</span></div>
+        <div class="about__fact"><b>150+</b><span>арендаторов на сайте ТЦ, который я перезапускал</span></div>
+        <div class="about__fact"><b>ИП</b><span>договор и закрывающие документы по каждому проекту</span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="order">
     <div class="wrap">
       <div class="order">
@@ -816,6 +890,127 @@ svg,img{display:block}
       burger.setAttribute('aria-expanded', 'false');
     });
   });
+
+  /* ---------- ПРЕДПРОГРЕСС СКРОЛЛА ---------- */
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var progressBar = document.getElementById('progress');
+  function onScrollProgress() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? window.scrollY / max : 0;
+    progressBar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, p)) + ')';
+  }
+  window.addEventListener('scroll', onScrollProgress, { passive: true });
+  window.addEventListener('resize', onScrollProgress);
+  onScrollProgress();
+
+  /* ---------- ЖИВОЙ ФОН: ВОЛНУЮЩАЯСЯ СЕТКА-ТКАНЬ ---------- */
+  (function initMesh() {
+    var canvas = document.getElementById('meshCanvas');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var step = 54;
+    var w = 0, h = 0, cols = 0, rows = 0, dpr = 1;
+    var xs = null, ys = null;
+    var pointer = { x: -9999, y: -9999, on: false };
+    var smooth = { x: -9999, y: -9999 };
+    var t0 = performance.now();
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.ceil(w / step) + 3;
+      rows = Math.ceil(h / step) + 3;
+      xs = new Float32Array(cols * rows);
+      ys = new Float32Array(cols * rows);
+      if (reduceMotion) draw(performance.now());
+    }
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', function (e) {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.on = true;
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', function () { pointer.on = false; });
+
+    function draw(now) {
+      var t = (now - t0) * 0.001;
+      if (pointer.on) {
+        if (smooth.x < -1000) { smooth.x = pointer.x; smooth.y = pointer.y; }
+        else { smooth.x += (pointer.x - smooth.x) * 0.09; smooth.y += (pointer.y - smooth.y) * 0.09; }
+      }
+      var radius = 210;
+      var i, j, k, x0, y0, dx, dy, d, f;
+      for (j = 0; j < rows; j++) {
+        for (i = 0; i < cols; i++) {
+          k = j * cols + i;
+          x0 = (i - 1) * step;
+          y0 = (j - 1) * step;
+          dx = Math.sin(y0 * 0.006 + t * 0.9 + x0 * 0.002) * 9;
+          dy = Math.cos(x0 * 0.005 + t * 0.7 + y0 * 0.003) * 9 + Math.sin(x0 * 0.004 - t * 0.6) * 7;
+          if (pointer.on) {
+            var px = x0 - smooth.x, py = y0 - smooth.y;
+            d = Math.sqrt(px * px + py * py);
+            if (d < radius && d > 0.01) {
+              f = 1 - d / radius;
+              f = f * f * 28;
+              dx += (px / d) * f;
+              dy += (py / d) * f;
+            }
+          }
+          xs[k] = x0 + dx;
+          ys[k] = y0 + dy;
+        }
+      }
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(10, 92, 74, 0.085)';
+      ctx.beginPath();
+      for (j = 0; j < rows; j++) {
+        ctx.moveTo(xs[j * cols], ys[j * cols]);
+        for (i = 1; i < cols; i++) ctx.lineTo(xs[j * cols + i], ys[j * cols + i]);
+      }
+      for (i = 0; i < cols; i++) {
+        ctx.moveTo(xs[i], ys[i]);
+        for (j = 1; j < rows; j++) ctx.lineTo(xs[j * cols + i], ys[j * cols + i]);
+      }
+      ctx.stroke();
+      if (!reduceMotion) requestAnimationFrame(draw);
+    }
+
+    resize();
+    if (!reduceMotion) requestAnimationFrame(draw);
+  })();
+
+  /* ---------- НЕБОЛЬШОЙ 3D-ОТКЛИК ТЕЛЕФОНА ---------- */
+  (function initPhoneTilt() {
+    var stageEl = document.querySelector('.stage');
+    var phoneEl = document.querySelector('.phone');
+    if (!stageEl || !phoneEl || reduceMotion) return;
+    if (!(window.matchMedia && window.matchMedia('(hover: hover)').matches)) return;
+    stageEl.addEventListener('pointermove', function (e) {
+      var r = stageEl.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      phoneEl.style.transform = 'perspective(900px) rotateY(' + (x * 8).toFixed(2) + 'deg) rotateX(' + (-y * 6).toFixed(2) + 'deg)';
+    });
+    stageEl.addEventListener('pointerleave', function () { phoneEl.style.transform = ''; });
+  })();
+
+  /* Доступность: Enter и пробел на блоке с ботом */
+  var botShotsEl = document.querySelector('.bot-shots');
+  if (botShotsEl) {
+    botShotsEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        botShotsEl.click();
+      }
+    });
+  }
 
   /* ---------- ИНТЕРАКТИВНЫЙ ТЕЛЕФОН В HERO ---------- */
   var phoneTitle = document.getElementById('phoneTitle');
