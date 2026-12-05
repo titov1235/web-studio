@@ -122,11 +122,19 @@ svg{display:block}
   position:relative;min-height:100svh;min-height:660px;
   display:flex;align-items:flex-end;
   padding:120px 0 56px;
-  background:radial-gradient(120% 90% at 80% 10%, #244B42 0%, #10231F 62%, #0A1714 100%);
+  background:#10231F;
   color:#fff;overflow:hidden;
 }
-.hero__scene{
-  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.92;
+.hero__photo{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 45%;
+  pointer-events:none;
+}
+.hero__scrim{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg, rgba(11,24,21,.86) 0%, rgba(11,24,21,.56) 48%, rgba(11,24,21,.18) 100%),
+    linear-gradient(180deg, rgba(11,24,21,.25) 0%, rgba(11,24,21,.15) 45%, rgba(11,24,21,.78) 100%);
 }
 .hero__grid{
   position:relative;z-index:2;
@@ -179,13 +187,17 @@ svg{display:block}
 .cabin:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(16,35,31,.09)}
 .cabin__art{
   position:relative;aspect-ratio:16/10;overflow:hidden;
-  background:linear-gradient(180deg,#18352F 0%,#10231F 100%);
+  background:#142C27;
 }
-.cabin__art svg{width:100%;height:100%}
+.cabin__art img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .55s var(--ease);
+}
+.cabin:hover .cabin__art img{transform:scale(1.04)}
 .cabin__tag{
-  position:absolute;top:14px;left:14px;
+  position:absolute;z-index:2;top:14px;left:14px;
   padding:6px 12px;border-radius:999px;
-  background:rgba(16,35,31,.82);color:#F7E5CA;
+  background:rgba(16,35,31,.82);backdrop-filter:blur(6px);color:#F7E5CA;
   border:1px solid rgba(255,255,255,.18);font:600 12px/1 var(--f-body);
 }
 .cabin__body{padding:22px;display:flex;flex-direction:column;gap:14px;flex:1}
@@ -347,30 +359,8 @@ svg{display:block}
 
 <main id="top">
   <section class="hero">
-    <svg class="hero__scene" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#193A33" stop-opacity=".4"/>
-          <stop offset="100%" stop-color="#0B1916" stop-opacity=".95"/>
-        </linearGradient>
-        <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#D99B52" stop-opacity=".45"/>
-          <stop offset="100%" stop-color="#D99B52" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <rect width="1440" height="820" fill="url(#skyG)"/>
-      <circle cx="1110" cy="180" r="260" fill="url(#glowA)"/>
-      <circle cx="1110" cy="180" r="46" fill="#F4CFA0" opacity=".9"/>
-      <path d="M0 540 L220 340 L430 470 L690 250 L960 440 L1210 290 L1440 430 L1440 820 L0 820 Z" fill="#132B26" opacity=".88"/>
-      <path d="M0 610 L180 480 L380 570 L620 410 L880 560 L1140 430 L1440 560 L1440 820 L0 820 Z" fill="#0E211D"/>
-      <path d="M0 715 Q360 680 720 725 T1440 705 L1440 820 L0 820 Z" fill="#1C4641" opacity=".6"/>
-      <g transform="translate(1030 455)">
-        <polygon points="90,0 180,145 0,145" fill="#18342E" stroke="#D99B52" stroke-width="3"/>
-        <polygon points="90,26 146,145 34,145" fill="#F3B86B" opacity=".9"/>
-        <line x1="90" y1="26" x2="90" y2="145" stroke="#18342E" stroke-width="4"/>
-        <line x1="58" y1="92" x2="122" y2="92" stroke="#18342E" stroke-width="4"/>
-      </g>
-    </svg>
+    <img class="hero__photo" src="../../assets/altai-hero.png" alt="A-frame домик с горячим сибирским чаном в сосновом лесу Горного Алтая">
+    <div class="hero__scrim" aria-hidden="true"></div>
 
     <div class="wrap hero__grid">
       <div>
@@ -405,14 +395,7 @@ svg{display:block}
         <article class="cabin">
           <div class="cabin__art">
             <span class="cabin__tag">Хит для двоих</span>
-            <svg viewBox="0 0 400 250" aria-hidden="true">
-              <rect width="400" height="250" fill="#142C27"/>
-              <path d="M0 190 L110 120 L220 175 L340 105 L400 145 L400 250 L0 250 Z" fill="#0D1E1B"/>
-              <polygon points="200,40 290,195 110,195" fill="#1F423A" stroke="#D99B52" stroke-width="3"/>
-              <polygon points="200,66 258,195 142,195" fill="#F2BA72" opacity=".92"/>
-              <line x1="200" y1="66" x2="200" y2="195" stroke="#1F423A" stroke-width="3.5"/>
-              <line x1="165" y1="140" x2="235" y2="140" stroke="#1F423A" stroke-width="3.5"/>
-            </svg>
+            <img src="../../assets/cabin-kedr.png" alt="Треугольный домик A-frame Кедр среди заснеженных сосен Алтая" loading="lazy">
           </div>
           <div class="cabin__body">
             <div class="cabin__top">
@@ -436,14 +419,7 @@ svg{display:block}
         <article class="cabin">
           <div class="cabin__art">
             <span class="cabin__tag">Для семьи</span>
-            <svg viewBox="0 0 400 250" aria-hidden="true">
-              <rect width="400" height="250" fill="#142C27"/>
-              <path d="M0 190 L140 110 L260 168 L400 95 L400 250 L0 250 Z" fill="#0D1E1B"/>
-              <polygon points="95,95 200,52 305,95 305,195 95,195" fill="#1F423A" stroke="#D99B52" stroke-width="3"/>
-              <rect x="125" y="110" width="95" height="72" rx="4" fill="#F2BA72" opacity=".92"/>
-              <rect x="236" y="110" width="44" height="85" rx="4" fill="#2A584E" stroke="#D99B52" stroke-width="2"/>
-              <circle cx="290" cy="48" r="16" fill="#F4CFA0" opacity=".8"/>
-            </svg>
+            <img src="../../assets/cabin-katun.png" alt="Барнхаус Катунь с панорамным окном и тёплым камином" loading="lazy">
           </div>
           <div class="cabin__body">
             <div class="cabin__top">
@@ -467,14 +443,7 @@ svg{display:block}
         <article class="cabin">
           <div class="cabin__art">
             <span class="cabin__tag">Для компании</span>
-            <svg viewBox="0 0 400 250" aria-hidden="true">
-              <rect width="400" height="250" fill="#142C27"/>
-              <path d="M0 195 L90 130 L210 170 L325 100 L400 150 L400 250 L0 250 Z" fill="#0D1E1B"/>
-              <polygon points="72,112 200,48 328,112 316,195 84,195" fill="#1F423A" stroke="#D99B52" stroke-width="3"/>
-              <rect x="115" y="118" width="76" height="62" rx="4" fill="#F2BA72" opacity=".92"/>
-              <rect x="209" y="118" width="76" height="62" rx="4" fill="#F2BA72" opacity=".92"/>
-              <rect x="84" y="182" width="232" height="13" fill="#D99B52" opacity=".75"/>
-            </svg>
+            <img src="../../assets/cabin-belukha.png" alt="Просторное альпийское шале Белуха с верандой и видом на горы" loading="lazy">
           </div>
           <div class="cabin__body">
             <div class="cabin__top">
