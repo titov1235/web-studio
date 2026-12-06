@@ -327,7 +327,7 @@ a.shots:hover .shot,a.shots:focus-visible .shot{border-color:var(--emerald);box-
 a.shots:hover .shot img,a.shots:focus-visible .shot img{transform:scale(1.035)}
 a.shots:hover .cta-tag,a.shots:focus-visible .cta-tag,
 .bot-shots:hover .cta-tag,.bot-shots:focus-visible .cta-tag{opacity:1;transform:none}
-@media (hover:none){.cta-tag{opacity:1;transform:none}}
+@media (hover:none){.mesh{display:none}}
 
 .bot-shots{
   display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
@@ -905,6 +905,8 @@ a.shots:hover .cta-tag,a.shots:focus-visible .cta-tag,
 
   /* ---------- ЖИВОЙ ФОН: ВОЛНУЮЩАЯСЯ СЕТКА-ТКАНЬ ---------- */
   (function initMesh() {
+    var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!canHover) return;
     var canvas = document.getElementById('meshCanvas');
     if (!canvas || !canvas.getContext) return;
     var ctx = canvas.getContext('2d');
@@ -1211,13 +1213,10 @@ a.shots:hover .cta-tag,a.shots:focus-visible .cta-tag,
         sendBtn.textContent = 'Отправить заявку';
       });
     } else {
-      copyToClipboard(msg).then(function (copied) {
-        showToast(
-          copied
-            ? 'Демо-режим: текст заявки скопирован в буфер. Нажмите «Написать в Telegram» или добавьте botToken в TG_CONFIG.'
-            : 'Демо-режим: скопируйте данные и напишите в Telegram.',
-          false
-        );
+      var tgUrl = 'https://t.me/' + (TG_CONFIG.fallbackTelegram || 'titov1235').replace(/^@/, '') + '?text=' + encodeURIComponent(msg);
+      copyToClipboard(msg).then(function () {
+        window.open(tgUrl, '_blank', 'noopener');
+        showToast('Открываю Telegram с готовым текстом заявки. Если окно не открылось, текст уже скопирован в буфер.', false);
       });
     }
   });

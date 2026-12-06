@@ -236,15 +236,15 @@ svg{display:block}
   display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:start;
 }
 @media (max-width:960px){.bk{grid-template-columns:1fr;border-radius:24px}}
-.bk__form{display:grid;gap:18px}
+.bk__form{display:grid;gap:18px;min-width:0}
 .bk__row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:600px){.bk__row{grid-template-columns:1fr}}
-.field{display:grid;gap:8px}
+.field{display:grid;gap:8px;min-width:0}
 .field__label{font:600 13px/1 var(--f-body);color:rgba(255,255,255,.78)}
 .input,.select{
-  width:100%;min-height:48px;padding:0 14px;border-radius:14px;
+  width:100%;min-width:0;max-width:100%;min-height:48px;padding:0 14px;border-radius:14px;
   background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);
-  color:#fff;font-size:15px;
+  color:#fff;font-size:15px;-webkit-appearance:none;appearance:none;
 }
 .select option{color:var(--ink);background:#fff}
 .input::placeholder{color:rgba(255,255,255,.45)}
@@ -289,7 +289,7 @@ svg{display:block}
   padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.14);
 }
 .bk__total span{font-size:14px;color:rgba(255,255,255,.78)}
-.bk__total b{font:700 clamp(1.6rem,3vw,2.2rem)/1 var(--f-display);color:var(--amber)}
+.bk__total b{font:700 clamp(1.6rem,3vw,2.2rem)/1 var(--f-display);color:var(--amber);white-space:nowrap}
 .bk__breakdown{font-size:14px;color:rgba(255,255,255,.8);display:grid;gap:6px}
 .bk__preview{
   background:rgba(10,23,20,.65);border:1px solid rgba(255,255,255,.12);
@@ -633,7 +633,7 @@ svg{display:block}
           <circle cx="95" cy="70" r="8" fill="#fff"/>
           <text x="112" y="75" fill="#fff" font-family="Manrope,sans-serif" font-size="14" font-weight="600">Горно-Алтайск (45 мин)</text>
           <circle cx="195" cy="162" r="8" fill="#fff"/>
-          <text x="68" y="166" fill="#fff" font-family="Manrope,sans-serif" font-size="14" font-weight="600">Манжерок (25 мин)</text>
+          <text x="180" y="166" text-anchor="end" fill="#fff" font-family="Manrope,sans-serif" font-size="14" font-weight="600">Манжерок (25 мин)</text>
           <circle cx="275" cy="222" r="14" fill="#D99B52"/>
           <circle cx="275" cy="222" r="24" fill="#D99B52" opacity=".25"/>
           <text x="298" y="227" fill="#F7E5CA" font-family="Unbounded,sans-serif" font-size="15" font-weight="700">Алтай Шале</text>
@@ -927,13 +927,10 @@ svg{display:block}
         submitBtn.textContent = 'Отправить заявку';
       });
     } else {
-      copyToClipboard(msg).then(function (copied) {
-        showToast(
-          copied
-            ? 'Демо-режим: текст заявки скопирован в буфер. Нажмите «Открыть чат в Telegram» или пропишите botToken и chatId в TG_CONFIG.'
-            : 'Демо-режим: скопируйте текст заявки из окна выше и отправьте в Telegram.',
-          false
-        );
+      var tgUrl = 'https://t.me/' + (TG_CONFIG.fallbackTelegram || 'titov1235').replace(/^@/, '') + '?text=' + encodeURIComponent(msg);
+      copyToClipboard(msg).then(function () {
+        window.open(tgUrl, '_blank', 'noopener');
+        showToast('Открываю Telegram с готовым расчётом. Если окно не открылось, текст уже скопирован в буфер.', false);
       });
     }
   });
