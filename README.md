@@ -26,7 +26,7 @@ python3 -m http.server 8080
 var TG_CONFIG = {
   botToken: '', // токен бота от @BotFather
   chatId: '',   // ID чата или группы, куда слать заявки
-  fallbackTelegram: 'maksimtitov', // username без @ для резервного перехода
+  fallbackTelegram: 'titov1235', // username без @ для резервного перехода
   phone: '+79000000000'
 };
 ```
