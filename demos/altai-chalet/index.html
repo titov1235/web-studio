@@ -121,7 +121,7 @@ svg{display:block}
 .hero{
   position:relative;min-height:100svh;min-height:660px;
   display:flex;align-items:flex-end;
-  padding:120px 0 56px;
+  padding:120px var(--gut) 56px;
   background:#10231F;
   color:#fff;overflow:hidden;
 }
@@ -196,17 +196,17 @@ svg{display:block}
 .cabin:hover .cabin__art img{transform:scale(1.04)}
 .cabin__tag{
   position:absolute;z-index:2;top:14px;left:14px;
-  padding:6px 12px;border-radius:999px;
+  padding:8px 14px;border-radius:999px;
   background:rgba(16,35,31,.82);backdrop-filter:blur(6px);color:#F7E5CA;
   border:1px solid rgba(255,255,255,.18);font:600 12px/1 var(--f-body);
 }
 .cabin__body{padding:22px;display:flex;flex-direction:column;gap:14px;flex:1}
 .cabin__top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .cabin__top h3{font:600 20px/1.2 var(--f-display)}
-.cabin__cap{font:600 13px/1 var(--f-body);color:var(--pine-soft);background:var(--surface-2);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.cabin__cap{font:600 13px/1 var(--f-body);color:var(--pine-soft);background:var(--surface-2);padding:8px 12px;border-radius:999px;white-space:nowrap}
 .cabin__desc{font-size:15px;color:var(--muted)}
 .cabin__feats{display:flex;flex-wrap:wrap;gap:6px}
-.cabin__feats li{font-size:13px;padding:5px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.cabin__feats li{font-size:13px;padding:8px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
 .cabin__foot{
   margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -222,12 +222,9 @@ svg{display:block}
   background:var(--surface);border:1px solid var(--line);border-radius:20px;
   padding:22px;display:flex;flex-direction:column;gap:12px;
 }
-.extra__ico{
-  width:46px;height:46px;border-radius:14px;
-  background:var(--amber-soft);color:var(--pine);
-  display:grid;place-items:center;
-}
-.extra__ico svg{width:24px;height:24px}
+.extra__head{display:flex;align-items:center;gap:10px}
+.extra__ico{color:var(--pine);flex:none}
+.extra__ico svg{width:22px;height:22px}
 .extra h3{font:600 17px/1.25 var(--f-display)}
 .extra p{font-size:14.5px;color:var(--muted)}
 .extra__price{margin-top:auto;font:700 15px/1 var(--f-body);color:var(--pine)}
@@ -253,7 +250,7 @@ svg{display:block}
 .input::placeholder{color:rgba(255,255,255,.45)}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .chip-btn{
-  padding:7px 12px;border-radius:999px;font:600 13px/1 var(--f-body);
+  padding:8px 14px;border-radius:999px;font:600 13px/1 var(--f-body);
   background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);color:#fff;
   transition:background .2s,color .2s,border-color .2s;
 }
@@ -261,7 +258,7 @@ svg{display:block}
 
 .stepper{
   display:flex;align-items:center;justify-content:space-between;
-  min-height:48px;padding:0 8px;border-radius:14px;
+  min-height:48px;padding:6px 10px;border-radius:14px;
   background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);
 }
 .stepper button{
@@ -478,37 +475,45 @@ svg{display:block}
 
       <div class="extras">
         <article class="extra">
-          <div class="extra__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16l-2 6H6l-2-6Z"/><path d="M8 9c0-1.5 1-2 1-3.5"/><path d="M12 9c0-1.5 1-2 1-3.5"/><path d="M16 9c0-1.5 1-2 1-3.5"/></svg>
+          <div class="extra__head">
+            <span class="extra__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16l-2 6H6l-2-6Z"/><path d="M8 9c0-1.5 1-2 1-3.5"/><path d="M12 9c0-1.5 1-2 1-3.5"/><path d="M16 9c0-1.5 1-2 1-3.5"/></svg>
+            </span>
+            <h3>Сибирский чан</h3>
           </div>
-          <h3>Сибирский чан</h3>
           <p>Растопим к выбранному часу, добавим свежую пихту и цитрус. Температура 40 градусов даже в мороз.</p>
           <div class="extra__price">4 500 ₽ за 3 часа</div>
         </article>
 
         <article class="extra">
-          <div class="extra__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.5 3.5 5 6.2 5 10a5 5 0 1 1-10 0c0-3.8 2.5-6.5 5-10Z"/></svg>
+          <div class="extra__head">
+            <span class="extra__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.5 3.5 5 6.2 5 10a5 5 0 1 1-10 0c0-3.8 2.5-6.5 5-10Z"/></svg>
+            </span>
+            <h3>Баня на дровах</h3>
           </div>
-          <h3>Баня на дровах</h3>
           <p>Парная из кедра, обливное ведро, берёзовые веники и травяной чай из алтайского сбора.</p>
           <div class="extra__price">3 500 ₽ за 2 часа</div>
         </article>
 
         <article class="extra">
-          <div class="extra__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18l-2-5H6l-3 5Z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+          <div class="extra__head">
+            <span class="extra__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18l-2-5H6l-3 5Z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+            </span>
+            <h3>Трансфер</h3>
           </div>
-          <h3>Трансфер</h3>
           <p>Встретим в аэропорту Горно-Алтайска или в Барнауле на полноприводном минивэне с креплением под лыжи.</p>
           <div class="extra__price">По запросу</div>
         </article>
 
         <article class="extra">
-          <div class="extra__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 20 6.5-11 4.5 7 3.5-5 3.5 9H3Z"/></svg>
+          <div class="extra__head">
+            <span class="extra__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 20 6.5-11 4.5 7 3.5-5 3.5 9H3Z"/></svg>
+            </span>
+            <h3>Снегоходы и маршруты</h3>
           </div>
-          <h3>Снегоходы и маршруты</h3>
           <p>Проверенные проводники на перевалы и смотровые точки, подскажем лучшие трассы без очередей.</p>
           <div class="extra__price">Подбираем под даты</div>
         </article>
